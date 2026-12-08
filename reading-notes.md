@@ -110,6 +110,30 @@ Cloudflare built Town Lake as a governed SQL layer over operational databases an
 
 [Back to the directory](README.md)
 
+## ConstructConnect
+
+**[How ConstructConnect Built a Governed Semantic Layer for Self-Service Analytics with Claude](https://www.constructconnect.com/company/culture/technology-blog/how-constructconnect-built-a-governed-semantic-layer-for-self-service-analytics-with-claude)** · ConstructConnect · September 2026 · `Internal deployment`
+
+By Julia Salinas, for the ConstructConnect analytics engineering team.
+
+`Power BI` · `dbt` · `BigQuery` · `Claude` · `Glean`
+
+The same business concept meant different things in finance's Power BI models and in the dbt and BigQuery usage metrics. The team ruled out the dbt Semantic Layer because Power BI would have needed DirectQuery and the layer cannot see Power BI measures. Instead a repository, semantic-one, holds 166 metric definitions written for Claude (a plain-language definition, grain, valid dimensions, and generic SQL), each with where it originated, where Claude should query it, and an endorsement level; a `// SEM_ID` tag in each DAX measure lets a sync script propagate changes in both directions once Power BI was moved to text-based PBIP files. Claude looks a metric up before writing SQL, queries a materialized BigQuery table, and may only change the grouping to a dimension the definition lists. Especially useful for keeping context current: every question with no matching metric is logged to a gap table that decides what gets defined next, and an agent checks each generated dbt merge request against Power BI before a person reviews it.
+
+[Back to the directory](README.md)
+
+## Customer.io
+
+**[How we built Smarty, an agentic data analytics platform](https://customer.io/learn/how-we-work/agentic-data-analytics-smarty)** · Customer.io · November 2026 · `Internal deployment`
+
+By Michael Galtress.
+
+`Snowflake` · `dbt` · `Slack` · `OpenClaw` · `Claude`
+
+Customer.io’s data team tried Sigma’s Ask Data and Hex Threads first, found the answers thin, and prototyped Smarty as a Slack agent in a week on OpenClaw; it now runs on their own Talon harness with Opus. The central decision is a hard line: Smarty answers only from governed Snowflake semantic views (14, up from 6 in April) plus per-domain Markdown guides, never writes its own SQL, and labels a proxy when a question isn’t covered, so each gap becomes data-team work. Useful for that trade-off against a tiered fallback to raw SQL, for the “Observatory” that scores answer confidence and groups recurring gaps for review, and for the rule that a person approves every change to the guides. Close to 2,000 questions since February.
+
+[Back to the directory](README.md)
+
 ## DoorDash
 
 **[Inside Vera, DoorDash’s Data Agent](https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/)** · DoorDash · September 16, 2026 · `Internal deployment`
@@ -254,6 +278,18 @@ Meta found that seven measurement patterns, such as metrics, retention, funnels,
 
 [Back to the directory](README.md)
 
+## Notion
+
+**[How we built a personal data scientist for every Notion employee](https://www.notion.com/blog/how-we-built-a-personal-data-scientist-for-every-notion-employee)** · Notion · October 2026 · `Internal deployment`
+
+By David Thomas.
+
+`Snowflake` · `MCP` · `Notion` · `Slack`
+
+Notion’s Data Scout answers questions from governed Snowflake data, with each user signed in under their own Snowflake identity, and reads business context from Notion. Context is a Notion database used as an index of skills, metric definitions, table schemas, and FAQs; the agent routes through it and reads only the pages it needs, keeping the calculation apart from the business interpretation. Especially useful on maintenance: each night a review agent scans conversations, queries, Slack, Notion, and GitHub for missing, stale, or conflicting context, and a triage agent applies small fixes and sends the rest to owners. Every query carries a metadata tag naming the metric, definition, and context pages it used. Reports weekly requests to the data team down about 80% within two months, with about half of employees using it. Data Scout runs on Notion’s own agent product, and the post closes with an early-access offer for customers.
+
+[Back to the directory](README.md)
+
 ## OpenAI
 
 **[Inside OpenAI's in-house data agent](https://openai.com/index/inside-our-in-house-data-agent/)** · OpenAI · January 2026 · `Internal deployment`
@@ -271,6 +307,18 @@ By Vijaye Raji ([@vijaye-statsig](https://github.com/vijaye-statsig)), on Linked
 `ChatGPT Work` · `Codex` · `Slack`
 
 An adoption account published alongside OpenAI's Data agent launch, written by its CTO of Applications. It describes how a lean data team supports the company: corrections to a definition or filter are saved for future questions, Slack agents take the first pass on questions with a data scientist stepping in, an onboarding skill sets up new hires with the team's plugin and skills, and dashboards are now HTML web apps built in the same conversation as the analysis. Lighter on architecture than the January post, and it closes on the public Data plugin.
+
+[Back to the directory](README.md)
+
+## Pulumi
+
+**[How We Built Platybot: An AI-Powered Analytics Assistant](https://www.pulumi.com/blog/how-we-built-platybot-an-ai-powered-analytics-assistant)** · Pulumi · February 2026 · `Internal deployment`
+
+By Pablo Seibelt and Lucas Crespo.
+
+`Cube` · `Snowflake` · `Slack` · `MCP` · `Metabase`
+
+Pulumi’s two-person data team built a Cube semantic layer before any AI code: seven domains with explicit joins and filters, such as end-of-period snapshots for ARR and exclusion of internal accounts. Platybot then builds Cube queries rather than SQL, falling back to read-only SQL only for gaps, and is available as a web app, a Slack bot, and an MCP server. Useful for the reasoning behind that order (“the AI was the easy part”) and for trust: each answer links to a report showing the reasoning, queries, and a Metabase link. Reports more than 1,700 questions from 83 employees between September 2025 and February 2026.
 
 [Back to the directory](README.md)
 

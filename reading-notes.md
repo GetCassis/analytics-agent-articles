@@ -180,6 +180,14 @@ By Matteo Vasirani ([@mvasirani](https://github.com/mvasirani)) and Cynthia Jose
 
 GitHub’s Qubot answers data questions in Slack and developer tools. The interesting part is how teams maintain what it knows: product, data, and business teams own different layers of the context, and changes go through pull requests with evaluations before they ship.
 
+**[What if your data analytics agent can learn in between requests?](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/)** · GitHub · December 2026 · `Internal deployment`
+
+By Tobias Tschuemperlin ([@ttschuemp](https://github.com/ttschuemp)).
+
+`GitHub Copilot` · `KQL` · `SQL`
+
+The follow-up on how Qubot improves between questions. Every night, a job filters query history down to reusable human-written queries, removes near-duplicates, ranks them by how many people ran them and on how many days, and describes each one by the question it answers. With that library enabled, accuracy on hard questions rose by about 20 percentage points in GitHub's offline evaluations. Every week, a second automation reads the agent's session logs for recurring failures and opens one pull request to fix the skills, instructions, or catalog, including problems users never saw because the agent had worked around them.
+
 [Back to the directory](README.md)
 
 ## Gorgias
@@ -319,6 +327,26 @@ By Vijaye Raji ([@vijaye-statsig](https://github.com/vijaye-statsig)), on Linked
 `ChatGPT Work` · `Codex` · `Slack`
 
 An adoption account published alongside OpenAI's Data agent launch, written by its CTO of Applications. It describes how a lean data team supports the company: corrections to a definition or filter are saved for future questions, Slack agents take the first pass on questions with a data scientist stepping in, an onboarding skill sets up new hires with the team's plugin and skills, and dashboards are now HTML web apps built in the same conversation as the analysis. Lighter on architecture than the January post, and it closes on the public Data plugin.
+
+[Back to the directory](README.md)
+
+## Pinterest
+
+**[Building an internal data science agent at Pinterest](https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4)** · Pinterest · December 2026 · `Internal deployment`
+
+By Rahul Chaudhary.
+
+`Presto` · `Trino` · `Spark SQL` · `Python` · `Slack` · `MCP`
+
+Dash shows employees the SQL and intermediate results at each step of an analysis. A persistent Python session lets them ask for a different breakdown without starting over. After seeing the agent repeatedly retry failed queries, the team required it to change strategy. A schema error, for example, now triggers a schema lookup before the next attempt.
+
+**[How Pinterest Improved Analytics Agent Compliance with Loop Engineering](https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2)** · Pinterest · November 2026 · `Internal deployment`
+
+By Skyler Zheng, Chris Moradi, Lu Liu, Aman Gairola, and Michael Chau.
+
+`Claude` · `SQL`
+
+Pinterest tests each rule on two sets of conversations. In one, the agent should follow the rule. In the other, it should skip the step. One change fixed a missed dashboard search but triggered two unnecessary searches that only the second set caught. These tests measure whether the agent followed the right steps. The team did not measure the effect on answer quality.
 
 [Back to the directory](README.md)
 
@@ -552,6 +580,18 @@ Omni tests its agent on 100 analytics questions and tracks accuracy, response ti
 
 [Back to the directory](README.md)
 
+## Harvey
+
+**[How We Built Command Center’s Analytics Agent](https://www.harvey.ai/blog/how-we-built-command-center-analytics-agent)** · Harvey · December 2026 · `Vendor implementation`
+
+By Kael Greco and Xiangzhou Xia.
+
+`DuckDB` · `Parquet` · `Turbopuffer`
+
+Harvey exports usage data every few hours into separate Parquet files for each workspace. The agent runs DuckDB in a sandbox with read-only access to the authorized files and no network access. This keeps queries off production and removes the risk of the model forgetting a workspace filter. The team explains why admins could tolerate a few hours of delay and how batching queries helped cut median response time from five minutes to one.
+
+[Back to the directory](README.md)
+
 ## Lyft
 
 **[From Day 1 to Production: Building Lyft’s Analytics & Rides Intelligence Assistant as Onboarding Project](https://eng.lyft.com/from-day-1-to-production-building-lyfts-analytics-rides-intelligence-assistant-as-onboarding-5c5643c192d9)** · Lyft · July 2026 · `Internal deployment` · `Production engineering`
@@ -561,6 +601,18 @@ By Sagar Baronia.
 `Next.js` · `Node.js` · `Envoy` · `Server-Sent Events` · `XState` · `Grafana`
 
 Lyft’s LangGraph orchestration, SQL generation, and semantic layer already existed; this account covers turning its Streamlit interface into a production internal application. It is useful for authentication, service routing, streaming chat state, deployment, and observability, rather than for the agent’s analytical architecture or evaluation.
+
+[Back to the directory](README.md)
+
+## Tencent
+
+**[Subtext: Condensing and Serving Knowledge for Data Agents at Tencent WeData](https://arxiv.org/html/2612.21432v1)** · Tencent WeData · December 2026 · Preprint
+
+By Yuxiang Wang, Haonan Wang, Haozhe Feng, Danqing Huang, Chen Hou, Huawei Zheng, Sen Yang, Yuhui Zhang, Xuan Yi, Chao Hu, Xinxun Zhang, Xiaokai Zhou, Haowei Han, Xintong Hu, Peng Chen, Jie Jiang, Bin Cui, Xiao Yan, and Jiawei Jiang.
+
+`Subtext` · `LangData` · `SQL`
+
+Subtext uses analysts’ queries to describe tables and columns, samples values to learn which filters make sense, and traces calculations through production SQL. When the evidence changes, it rebuilds the affected records. The authors reran 103 requests involving tables where that evidence had changed. With the rest of the system held fixed, [execution accuracy rose from 46.60% to 58.25% on those requests](https://arxiv.org/html/2612.21432v1#S5.T6).
 
 [Back to the directory](README.md)
 

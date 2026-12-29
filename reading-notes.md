@@ -98,6 +98,18 @@ BlaBlaCar rebuilt a competitive-intelligence warehouse so people and analytics a
 
 [Back to the directory](README.md)
 
+## Careem
+
+**[Building an AI-First Analytics Organization](https://engineering.careem.com/tech/posts/building-an-ai-first-analytics-organization)** · Careem · December 2026 · `Internal deployment`
+
+By Mohamad Charafeddine.
+
+`Slack` · `SQL` · `Cube`
+
+Careem launched Sage in Slack on certified data marts across seven business domains. As each domain’s metrics passed validation, the team began routing questions through Cube in place of separate agents writing SQL. In the Quik pilot, Careem reports identical answers at 51% lower compute cost. The team tests paraphrases of more than 400 questions and lets analysts approve resolved Slack threads as examples for future answers.
+
+[Back to the directory](README.md)
+
 ## Cloudflare
 
 **[How we built Cloudflare's data platform and an AI agent on top of it](https://blog.cloudflare.com/our-unified-data-platform/)** · Cloudflare · May 2026 · `Internal deployment`
@@ -167,6 +179,14 @@ By Matteo Vasirani ([@mvasirani](https://github.com/mvasirani)) and Cynthia Jose
 `GitHub Copilot` · `Kusto` · `Trino` · `MCP`
 
 GitHub’s Qubot answers data questions in Slack and developer tools. The interesting part is how teams maintain what it knows: product, data, and business teams own different layers of the context, and changes go through pull requests with evaluations before they ship.
+
+**[What if your data analytics agent can learn in between requests?](https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/)** · GitHub · December 2026 · `Internal deployment`
+
+By Tobias Tschuemperlin ([@ttschuemp](https://github.com/ttschuemp)).
+
+`GitHub Copilot` · `KQL` · `SQL`
+
+The follow-up on how Qubot improves between questions. Every night, a job filters query history down to reusable human-written queries, removes near-duplicates, ranks them by how many people ran them and on how many days, and describes each one by the question it answers. With that library enabled, accuracy on hard questions rose by about 20 percentage points in GitHub's offline evaluations. Every week, a second automation reads the agent's session logs for recurring failures and opens one pull request to fix the skills, instructions, or catalog, including problems users never saw because the agent had worked around them.
 
 [Back to the directory](README.md)
 
@@ -310,6 +330,26 @@ An adoption account published alongside OpenAI's Data agent launch, written by i
 
 [Back to the directory](README.md)
 
+## Pinterest
+
+**[Building an internal data science agent at Pinterest](https://medium.com/pinterest-engineering/building-an-internal-data-science-agent-at-pinterest-fa90771b8dd4)** · Pinterest · December 2026 · `Internal deployment`
+
+By Rahul Chaudhary.
+
+`Presto` · `Trino` · `Spark SQL` · `Python` · `Slack` · `MCP`
+
+Dash shows employees the SQL and intermediate results at each step of an analysis. A persistent Python session lets them ask for a different breakdown without starting over. After seeing the agent repeatedly retry failed queries, the team required it to change strategy. A schema error, for example, now triggers a schema lookup before the next attempt.
+
+**[How Pinterest Improved Analytics Agent Compliance with Loop Engineering](https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2)** · Pinterest · November 2026 · `Internal deployment`
+
+By Skyler Zheng, Chris Moradi, Lu Liu, Aman Gairola, and Michael Chau.
+
+`Claude` · `SQL`
+
+Pinterest tests each rule on two sets of conversations. In one, the agent should follow the rule. In the other, it should skip the step. One change fixed a missed dashboard search but triggered two unnecessary searches that only the second set caught. These tests measure whether the agent followed the right steps. The team did not measure the effect on answer quality.
+
+[Back to the directory](README.md)
+
 ## Pulumi
 
 **[How We Built Platybot: An AI-Powered Analytics Assistant](https://www.pulumi.com/blog/how-we-built-platybot-an-ai-powered-analytics-assistant)** · Pulumi · February 2026 · `Internal deployment`
@@ -386,6 +426,18 @@ Replit saves failed analyses, their fixes, and the reasons behind them in a shar
 
 [Back to the directory](README.md)
 
+## Robinhood
+
+**[Hive Mind: Our Approach to Self-Service Analytics](https://robinhood.com/us/en/careers/tech-blog/hive-mind-our-approach-to-self-service-analytics/)** · Robinhood · October 2026 · `Internal deployment`
+
+By Brandon Sovran ([@bsovs](https://github.com/bsovs)).
+
+`Apache Superset` · `DataHub` · `Trino`
+
+Hive Mind starts with the dashboard the employee has open in Superset. For questions that go beyond it, the agent consults DataHub and runs read-only SQL on a dedicated Trino cluster. When Robinhood withheld table documentation on the same set of questions, the agent’s accuracy in choosing tables fell from 100% to 51%. Requiring a second agent to review every answer consumed about 34% more tokens without a statistically significant gain in accuracy.
+
+[Back to the directory](README.md)
+
 ## Sourcegraph
 
 **[Building DataBot: Our always-on data assistant](https://sourcegraph.com/blog/building-databot-our-always-on-data-assistant)** · Sourcegraph · February 2026 · `Internal deployment`
@@ -448,6 +500,30 @@ Webflow's data team rebuilt its warehouse on dimensional models with seven stand
 
 ## Cassis
 
+**[The technical architecture of an analytics agent](https://blog.getcassis.com/analytics-agent-architecture/)** · Cassis · December 2026
+
+By Matthieu Blandineau ([@matbcassis](https://github.com/matbcassis)).
+
+`SQL` · `MCP`
+
+A sales manager asks for net sales in France while one region’s figures are missing. The walkthrough follows the same request through a saved report, a metric API, and SQL written by the agent. The API preserves the calculation but loses the report’s warning. A [three-step refresh test](https://blog.getcassis.com/analytics-agent-architecture/#testing-the-connection-before-and-after-a-report-refresh) checks what the manager sees after the missing file arrives but before the figures update.
+
+**[How analytics agents work](https://blog.getcassis.com/how-analytics-agents-work/)** · Cassis · December 2026
+
+By Matthieu Blandineau ([@matbcassis](https://github.com/matbcassis)).
+
+`SQL`
+
+Starting with a question from Qonto about active customers in Germany, we use [four fictional accounts](https://blog.getcassis.com/how-analytics-agents-work/#checking-which-customers-the-agent-counted) to test which customers qualify. Counting the customer who shopped in Germany instead of the one assigned to the German portfolio gives the right total. The walkthrough shows how to check the individual records and repeat the test when the definition changes.
+
+**[LLM analytics benchmark: the best model for your analytics agent](https://blog.getcassis.com/new-llms-is-your-app-keeping-up/)** · Cassis · October 2026 · `Benchmark`
+
+By Matthieu Geoffray ([@R0ntheo](https://github.com/R0ntheo)).
+
+`Cassis` · `SQL` · `Spider 2.0`
+
+We compared eight models using two ways to find business rules in the same context. One follows a tree of business domains and the other searches the files with grep. For 30 Formula 1 cases, we ran the generated SQL and checked the results. For 60 business cases, we had the schema and definitions but no underlying data, so a model judged whether the SQL matched the reference query in meaning.
+
 **[Analytics agents at dbt Summit 2026: emerging foundations, no settled playbook](https://www.linkedin.com/pulse/analytics-agents-dbt-summit-2026-emerging-foundations-blandineau-gyfbe/)** · Matthieu Blandineau / Cassis · September 2026 · `Conference recap`
 
 By Matthieu Blandineau ([@matbcassis](https://github.com/matbcassis)).
@@ -504,6 +580,18 @@ Omni tests its agent on 100 analytics questions and tracks accuracy, response ti
 
 [Back to the directory](README.md)
 
+## Harvey
+
+**[How We Built Command Center’s Analytics Agent](https://www.harvey.ai/blog/how-we-built-command-center-analytics-agent)** · Harvey · December 2026 · `Vendor implementation`
+
+By Kael Greco and Xiangzhou Xia.
+
+`DuckDB` · `Parquet` · `Turbopuffer`
+
+Harvey exports usage data every few hours into separate Parquet files for each workspace. The agent runs DuckDB in a sandbox with read-only access to the authorized files and no network access. This keeps queries off production and removes the risk of the model forgetting a workspace filter. The team explains why admins could tolerate a few hours of delay and how batching queries helped cut median response time from five minutes to one.
+
+[Back to the directory](README.md)
+
 ## Lyft
 
 **[From Day 1 to Production: Building Lyft’s Analytics & Rides Intelligence Assistant as Onboarding Project](https://eng.lyft.com/from-day-1-to-production-building-lyfts-analytics-rides-intelligence-assistant-as-onboarding-5c5643c192d9)** · Lyft · July 2026 · `Internal deployment` · `Production engineering`
@@ -513,6 +601,18 @@ By Sagar Baronia.
 `Next.js` · `Node.js` · `Envoy` · `Server-Sent Events` · `XState` · `Grafana`
 
 Lyft’s LangGraph orchestration, SQL generation, and semantic layer already existed; this account covers turning its Streamlit interface into a production internal application. It is useful for authentication, service routing, streaming chat state, deployment, and observability, rather than for the agent’s analytical architecture or evaluation.
+
+[Back to the directory](README.md)
+
+## Tencent
+
+**[Subtext: Condensing and Serving Knowledge for Data Agents at Tencent WeData](https://arxiv.org/html/2612.21432v1)** · Tencent WeData · December 2026 · Preprint
+
+By Yuxiang Wang, Haonan Wang, Haozhe Feng, Danqing Huang, Chen Hou, Huawei Zheng, Sen Yang, Yuhui Zhang, Xuan Yi, Chao Hu, Xinxun Zhang, Xiaokai Zhou, Haowei Han, Xintong Hu, Peng Chen, Jie Jiang, Bin Cui, Xiao Yan, and Jiawei Jiang.
+
+`Subtext` · `LangData` · `SQL`
+
+Subtext uses analysts’ queries to describe tables and columns, samples values to learn which filters make sense, and traces calculations through production SQL. When the evidence changes, it rebuilds the affected records. The authors reran 103 requests involving tables where that evidence had changed. With the rest of the system held fixed, [execution accuracy rose from 46.60% to 58.25% on those requests](https://arxiv.org/html/2612.21432v1#S5.T6).
 
 [Back to the directory](README.md)
 

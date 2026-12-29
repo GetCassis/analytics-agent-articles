@@ -98,6 +98,18 @@ BlaBlaCar rebuilt a competitive-intelligence warehouse so people and analytics a
 
 [Back to the directory](README.md)
 
+## Careem
+
+**[Building an AI-First Analytics Organization](https://engineering.careem.com/tech/posts/building-an-ai-first-analytics-organization)** · Careem · December 2026 · `Internal deployment`
+
+By Mohamad Charafeddine.
+
+`Slack` · `SQL` · `Cube`
+
+Careem launched Sage in Slack on certified data marts across seven business domains. As each domain’s metrics passed validation, the team began routing questions through Cube in place of separate agents writing SQL. In the Quik pilot, Careem reports identical answers at 51% lower compute cost. The team tests paraphrases of more than 400 questions and lets analysts approve resolved Slack threads as examples for future answers.
+
+[Back to the directory](README.md)
+
 ## Cloudflare
 
 **[How we built Cloudflare's data platform and an AI agent on top of it](https://blog.cloudflare.com/our-unified-data-platform/)** · Cloudflare · May 2026 · `Internal deployment`
@@ -386,6 +398,18 @@ Replit saves failed analyses, their fixes, and the reasons behind them in a shar
 
 [Back to the directory](README.md)
 
+## Robinhood
+
+**[Hive Mind: Our Approach to Self-Service Analytics](https://robinhood.com/us/en/careers/tech-blog/hive-mind-our-approach-to-self-service-analytics/)** · Robinhood · October 2026 · `Internal deployment`
+
+By Brandon Sovran ([@bsovs](https://github.com/bsovs)).
+
+`Apache Superset` · `DataHub` · `Trino`
+
+Hive Mind starts with the dashboard the employee has open in Superset. For questions that go beyond it, the agent consults DataHub and runs read-only SQL on a dedicated Trino cluster. When Robinhood withheld table documentation on the same set of questions, the agent’s accuracy in choosing tables fell from 100% to 51%. Requiring a second agent to review every answer consumed about 34% more tokens without a statistically significant gain in accuracy.
+
+[Back to the directory](README.md)
+
 ## Sourcegraph
 
 **[Building DataBot: Our always-on data assistant](https://sourcegraph.com/blog/building-databot-our-always-on-data-assistant)** · Sourcegraph · February 2026 · `Internal deployment`
@@ -447,6 +471,30 @@ Webflow's data team rebuilt its warehouse on dimensional models with seven stand
 [Back to the directory](README.md)
 
 ## Cassis
+
+**[The technical architecture of an analytics agent](https://blog.getcassis.com/analytics-agent-architecture/)** · Cassis · December 2026
+
+By Matthieu Blandineau ([@matbcassis](https://github.com/matbcassis)).
+
+`SQL` · `MCP`
+
+A sales manager asks for net sales in France while one region’s figures are missing. The walkthrough follows the same request through a saved report, a metric API, and SQL written by the agent. The API preserves the calculation but loses the report’s warning. A [three-step refresh test](https://blog.getcassis.com/analytics-agent-architecture/#testing-the-connection-before-and-after-a-report-refresh) checks what the manager sees after the missing file arrives but before the figures update.
+
+**[How analytics agents work](https://blog.getcassis.com/how-analytics-agents-work/)** · Cassis · December 2026
+
+By Matthieu Blandineau ([@matbcassis](https://github.com/matbcassis)).
+
+`SQL`
+
+Starting with a question from Qonto about active customers in Germany, we use [four fictional accounts](https://blog.getcassis.com/how-analytics-agents-work/#checking-which-customers-the-agent-counted) to test which customers qualify. Counting the customer who shopped in Germany instead of the one assigned to the German portfolio gives the right total. The walkthrough shows how to check the individual records and repeat the test when the definition changes.
+
+**[LLM analytics benchmark: the best model for your analytics agent](https://blog.getcassis.com/new-llms-is-your-app-keeping-up/)** · Cassis · October 2026 · `Benchmark`
+
+By Matthieu Geoffray ([@R0ntheo](https://github.com/R0ntheo)).
+
+`Cassis` · `SQL` · `Spider 2.0`
+
+We compared eight models using two ways to find business rules in the same context. One follows a tree of business domains and the other searches the files with grep. For 30 Formula 1 cases, we ran the generated SQL and checked the results. For 60 business cases, we had the schema and definitions but no underlying data, so a model judged whether the SQL matched the reference query in meaning.
 
 **[Analytics agents at dbt Summit 2026: emerging foundations, no settled playbook](https://www.linkedin.com/pulse/analytics-agents-dbt-summit-2026-emerging-foundations-blandineau-gyfbe/)** · Matthieu Blandineau / Cassis · September 2026 · `Conference recap`
 
